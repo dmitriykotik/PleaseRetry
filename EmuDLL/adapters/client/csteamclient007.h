@@ -1,0 +1,116 @@
+//========= Copyright (C) 2026, dmitriykotik. Released under the MIT License. ==//
+// This file is part of PleaseRetryEmu, an open-source project. This software 
+// is provided "AS IS", without warranty of any kind, express or implied, 
+// including but not limited to the warranties of merchantability, fitness 
+// for a particular purpose and noninfringement.
+//
+// LEGAL NOTICE: This software is an independent compatibility layer and is NOT 
+// affiliated with, endorsed, or authorized by Valve Corporation. "Steam" and 
+// "Steamworks" are registered trademarks of Valve Corporation. 
+//
+// Developed strictly for EDUCATIONAL, RESEARCH, and software preservation 
+// purposes. The author holds NO LIABILITY for any misuse, legal consequences, 
+// or third-party restrictions. All actions are performed at your own risk.
+//=============================================================================//
+
+#pragma once
+
+#include "isteamclient007.h"
+#include "../../implementations/csteamclient.h"
+
+class CSteamClient007 : public ISteamClient007 {
+private:
+    CSteamClient *m_pImpl;
+
+public:
+    explicit CSteamClient007(CSteamClient *pImpl) : m_pImpl(pImpl) {}
+
+    HSteamPipe CreateSteamPipe() override {
+        return m_pImpl->CreateSteamPipe();
+    }
+
+    bool BReleaseSteamPipe(HSteamPipe hSteamPipe) override {
+        return m_pImpl->BReleaseSteamPipe(hSteamPipe);
+    }
+
+    HSteamUser ConnectToGlobalUser(HSteamPipe hSteamPipe) override {
+        return m_pImpl->ConnectToGlobalUser(hSteamPipe);
+    }
+
+    HSteamUser CreateLocalUser(HSteamPipe *phSteamPipe) override {
+        return m_pImpl->CreateLocalUser(phSteamPipe);
+    }
+
+    void ReleaseUser(HSteamPipe hSteamPipe, HSteamUser hUser) override {
+        m_pImpl->ReleaseUser(hSteamPipe, hUser);
+    }
+
+    ISteamUser *GetISteamUser(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion) override {
+        return m_pImpl->GetISteamUser(hSteamUser, hSteamPipe, pchVersion);
+    }
+
+    ISteamGameServer *GetISteamGameServer(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion) override {
+        return m_pImpl->GetISteamGameServer(hSteamUser, hSteamPipe, pchVersion);
+    }
+
+    void SetLocalIPBinding(uint32 unIP, uint16 usPort) override {
+        m_pImpl->SetLocalIPBinding(unIP, usPort);
+    }
+
+    ISteamFriends *GetISteamFriends(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion) override {
+        return m_pImpl->GetISteamFriends(hSteamUser, hSteamPipe, pchVersion);
+    }
+
+    ISteamUtils *GetISteamUtils(HSteamPipe hSteamPipe, const char *pchVersion) override {
+        return m_pImpl->GetISteamUtils(hSteamPipe, pchVersion);
+    }
+
+    ISteamMatchmaking *GetISteamMatchmaking(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion) override {
+        return m_pImpl->GetISteamMatchmaking(hSteamUser, hSteamPipe, pchVersion);
+    }
+
+    ISteamContentServer *GetISteamContentServer(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion) override {
+        return m_pImpl->GetISteamContentServer(hSteamUser, hSteamPipe, pchVersion);
+    }
+
+    ISteamMasterServerUpdater *GetISteamMasterServerUpdater(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion) override {
+        return m_pImpl->GetISteamMasterServerUpdater(hSteamUser, hSteamPipe, pchVersion);
+    }
+
+    ISteamMatchmakingServers *GetISteamMatchmakingServers(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion) override {
+        return m_pImpl->GetISteamMatchmakingServers(hSteamUser, hSteamPipe, pchVersion);
+    }
+
+    void *GetISteamGenericInterface(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion) override {
+        return m_pImpl->GetISteamGenericInterface(hSteamUser, hSteamPipe, pchVersion);
+    }
+
+    void RunFrame() override {
+        m_pImpl->RunFrame();
+    }
+
+    uint32 GetIPCCallCount() override {
+        return m_pImpl->GetIPCCallCount();
+    }
+
+    ISteamUserStats *GetISteamUserStats(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion) override {
+        return m_pImpl->GetISteamUserStats(hSteamUser, hSteamPipe, pchVersion);
+    }
+
+    ISteamApps *GetISteamApps(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion) override {
+        return m_pImpl->GetISteamApps(hSteamUser, hSteamPipe, pchVersion);
+    }
+
+    ISteamNetworking *GetISteamNetworking(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion) override {
+        return m_pImpl->GetISteamNetworking(hSteamUser, hSteamPipe, pchVersion);
+    }
+
+    void SetWarningMessageHook(SteamAPIWarningMessageHook_t pFunction) override {
+        m_pImpl->SetWarningMessageHook(pFunction);
+    }
+
+    ISteamRemoteStorage *GetISteamRemoteStorage(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion) override {
+        return m_pImpl->GetISteamRemoteStorage(hSteamuser, hSteamPipe, pchVersion);
+    }
+
+};

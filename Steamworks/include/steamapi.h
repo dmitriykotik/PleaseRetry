@@ -94,3 +94,37 @@ PR_API void PR_CALLTYPE SteamGameServer_RunCallbacks();
 PR_API bool PR_CALLTYPE SteamGameServer_BSecure();
 PR_API uint64 PR_CALLTYPE SteamGameServer_GetSteamID();
 PR_API uint32 PR_CALLTYPE SteamGameServer_GetIPCCallCount();
+
+PR_API void *PR_CALLTYPE SteamGameServerInternal_CreateInterface(const char *ver);
+PR_API HSteamPipe PR_CALLTYPE Steam_GetHSteamPipe();
+
+PR_API void *PR_CALLTYPE SteamClient();
+PR_API void *PR_CALLTYPE SteamUser();
+PR_API void *PR_CALLTYPE SteamFriends();
+PR_API void *PR_CALLTYPE SteamUtils();
+PR_API void *PR_CALLTYPE SteamMatchmaking();
+PR_API void *PR_CALLTYPE SteamUserStats();
+PR_API void *PR_CALLTYPE SteamApps();
+PR_API void *PR_CALLTYPE SteamNetworking();
+PR_API void *PR_CALLTYPE SteamMatchmakingServers();
+PR_API void *PR_CALLTYPE SteamRemoteStorage();
+PR_API void *PR_CALLTYPE SteamScreenshots();
+PR_API void *PR_CALLTYPE SteamHTTP();
+PR_API void *PR_CALLTYPE SteamUnifiedMessages();
+PR_API void *PR_CALLTYPE SteamController();
+PR_API void *PR_CALLTYPE SteamUGC();
+PR_API void *PR_CALLTYPE SteamAppList();
+PR_API void *PR_CALLTYPE SteamMusic();
+PR_API void *PR_CALLTYPE SteamMusicRemote();
+PR_API void *PR_CALLTYPE SteamHTMLSurface();
+PR_API void *PR_CALLTYPE SteamInventory();
+PR_API void *PR_CALLTYPE SteamVideo();
+
+PR_API void *PR_CALLTYPE SteamGameServer();
+PR_API void *PR_CALLTYPE SteamGameServerUtils();
+PR_API void *PR_CALLTYPE SteamGameServerNetworking();
+PR_API void *PR_CALLTYPE SteamGameServerStats();
+PR_API void *PR_CALLTYPE SteamGameServerHTTP();
+PR_API void *PR_CALLTYPE SteamGameServerInventory();
+PR_API void *PR_CALLTYPE SteamGameServerUGC();
+PR_API void *PR_CALLTYPE SteamGameServerApps();

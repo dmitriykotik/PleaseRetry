@@ -1,0 +1,100 @@
+//========= Copyright (C) 2026, dmitriykotik. Released under the MIT License. ==//
+// This file is part of PleaseRetryEmu, an open-source project. This software 
+// is provided "AS IS", without warranty of any kind, express or implied, 
+// including but not limited to the warranties of merchantability, fitness 
+// for a particular purpose and noninfringement.
+//
+// LEGAL NOTICE: This software is an independent compatibility layer and is NOT 
+// affiliated with, endorsed, or authorized by Valve Corporation. "Steam" and 
+// "Steamworks" are registered trademarks of Valve Corporation. 
+//
+// Developed strictly for EDUCATIONAL, RESEARCH, and software preservation 
+// purposes. The author holds NO LIABILITY for any misuse, legal consequences, 
+// or third-party restrictions. All actions are performed at your own risk.
+//=============================================================================//
+
+#pragma once
+
+#include "isteamutils004.h"
+#include "../../implementations/csteamutils.h"
+
+class CSteamUtils004 : public ISteamUtils004 {
+private:
+    CSteamUtils *m_pImpl;
+
+public:
+    explicit CSteamUtils004(CSteamUtils *pImpl) : m_pImpl(pImpl) {}
+
+    uint32 GetSecondsSinceAppActive() override {
+        return m_pImpl->GetSecondsSinceAppActive();
+    }
+
+    uint32 GetSecondsSinceComputerActive() override {
+        return m_pImpl->GetSecondsSinceComputerActive();
+    }
+
+    EUniverse GetConnectedUniverse() override {
+        return m_pImpl->GetConnectedUniverse();
+    }
+
+    uint32 GetServerRealTime() override {
+        return m_pImpl->GetServerRealTime();
+    }
+
+    const char *GetIPCountry() override {
+        return m_pImpl->GetIPCountry();
+    }
+
+    bool GetImageSize(int iImage, uint32 *pnWidth, uint32 *pnHeight) override {
+        return m_pImpl->GetImageSize(iImage, pnWidth, pnHeight);
+    }
+
+    bool GetImageRGBA(int iImage, uint8 *pubDest, int nDestBufferSize) override {
+        return m_pImpl->GetImageRGBA(iImage, pubDest, nDestBufferSize);
+    }
+
+    bool GetCSERIPPort(uint32 *unIP, uint16 *usPort) override {
+        return m_pImpl->GetCSERIPPort(unIP, usPort);
+    }
+
+    uint8 GetCurrentBatteryPower() override {
+        return m_pImpl->GetCurrentBatteryPower();
+    }
+
+    uint32 GetAppID() override {
+        return m_pImpl->GetAppID();
+    }
+
+    void SetOverlayNotificationPosition(ENotificationPosition eNotificationPosition) override {
+        m_pImpl->SetOverlayNotificationPosition(eNotificationPosition);
+    }
+
+    bool IsAPICallCompleted(SteamAPICall_t hSteamAPICall, bool *pbFailed) override {
+        return m_pImpl->IsAPICallCompleted(hSteamAPICall, pbFailed);
+    }
+
+    ESteamAPICallFailure GetAPICallFailureReason(SteamAPICall_t hSteamAPICall) override {
+        return m_pImpl->GetAPICallFailureReason(hSteamAPICall);
+    }
+
+    bool GetAPICallResult(SteamAPICall_t hSteamAPICall, void *pCallback, int cubCallback, int iCallbackExpected, bool *pbFailed) override {
+        return m_pImpl->GetAPICallResult(hSteamAPICall, pCallback, cubCallback, iCallbackExpected, pbFailed);
+    }
+
+    void RunFrame() override {
+        m_pImpl->RunFrame();
+    }
+
+    uint32 GetIPCCallCount() override {
+        return m_pImpl->GetIPCCallCount();
+    }
+
+    void SetWarningMessageHook(SteamAPIWarningMessageHook_t pFunction) override {
+        m_pImpl->SetWarningMessageHook(pFunction);
+    }
+
+    bool IsOverlayEnabled() override {
+        return m_pImpl->IsOverlayEnabled();
+    }
+
+};

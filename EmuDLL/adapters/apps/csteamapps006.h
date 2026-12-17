@@ -1,0 +1,122 @@
+//========= Copyright (C) 2026, dmitriykotik. Released under the MIT License. ==//
+// This file is part of PleaseRetryEmu, an open-source project. This software 
+// is provided "AS IS", without warranty of any kind, express or implied, 
+// including but not limited to the warranties of merchantability, fitness 
+// for a particular purpose and noninfringement.
+//
+// LEGAL NOTICE: This software is an independent compatibility layer and is NOT 
+// affiliated with, endorsed, or authorized by Valve Corporation. "Steam" and 
+// "Steamworks" are registered trademarks of Valve Corporation. 
+//
+// Developed strictly for EDUCATIONAL, RESEARCH, and software preservation 
+// purposes. The author holds NO LIABILITY for any misuse, legal consequences, 
+// or third-party restrictions. All actions are performed at your own risk.
+//=============================================================================//
+
+#pragma once
+
+#include "isteamapps006.h"
+#include "../../implementations/csteamapps.h"
+
+class CSteamApps006 : public ISteamApps006 {
+private:
+    CSteamApps *m_pImpl;
+
+public:
+    explicit CSteamApps006(CSteamApps *pImpl) : m_pImpl(pImpl) {}
+
+    bool BIsSubscribed() override {
+        return m_pImpl->BIsSubscribed();
+    }
+
+    bool BIsLowViolence() override {
+        return m_pImpl->BIsLowViolence();
+    }
+
+    bool BIsCybercafe() override {
+        return m_pImpl->BIsCybercafe();
+    }
+
+    bool BIsVACBanned() override {
+        return m_pImpl->BIsVACBanned();
+    }
+
+    const char *GetCurrentGameLanguage() override {
+        return m_pImpl->GetCurrentGameLanguage();
+    }
+
+    const char *GetAvailableGameLanguages() override {
+        return m_pImpl->GetAvailableGameLanguages();
+    }
+
+    bool BIsSubscribedApp(AppId_t appID) override {
+        return m_pImpl->BIsSubscribedApp(appID);
+    }
+
+    bool BIsDlcInstalled(AppId_t appID) override {
+        return m_pImpl->BIsDlcInstalled(appID);
+    }
+
+    uint32 GetEarliestPurchaseUnixTime(AppId_t nAppID) override {
+        return m_pImpl->GetEarliestPurchaseUnixTime(nAppID);
+    }
+
+    bool BIsSubscribedFromFreeWeekend() override {
+        return m_pImpl->BIsSubscribedFromFreeWeekend();
+    }
+
+    int GetDLCCount() override {
+        return m_pImpl->GetDLCCount();
+    }
+
+    bool BGetDLCDataByIndex(int iDLC, AppId_t *pAppID, bool *pbAvailable, char *pchName, int cchNameBufferSize) override {
+        return m_pImpl->BGetDLCDataByIndex(iDLC, pAppID, pbAvailable, pchName, cchNameBufferSize);
+    }
+
+    void InstallDLC(AppId_t nAppID) override {
+        m_pImpl->InstallDLC(nAppID);
+    }
+
+    void UninstallDLC(AppId_t nAppID) override {
+        m_pImpl->UninstallDLC(nAppID);
+    }
+
+    void RequestAppProofOfPurchaseKey(AppId_t nAppID) override {
+        m_pImpl->RequestAppProofOfPurchaseKey(nAppID);
+    }
+
+    bool GetCurrentBetaName(char *pchName, int cchNameBufferSize) override {
+        return m_pImpl->GetCurrentBetaName(pchName, cchNameBufferSize);
+    }
+
+    bool MarkContentCorrupt(bool bMissingFilesOnly) override {
+        return m_pImpl->MarkContentCorrupt(bMissingFilesOnly);
+    }
+
+    uint32 GetInstalledDepots(AppId_t appID, DepotId_t *pvecDepots, uint32 cMaxDepots) override {
+        return m_pImpl->GetInstalledDepots(appID, pvecDepots, cMaxDepots);
+    }
+
+    uint32 GetAppInstallDir(AppId_t appID, char *pchFolder, uint32 cchFolderBufferSize) override {
+        return m_pImpl->GetAppInstallDir(appID, pchFolder, cchFolderBufferSize);
+    }
+
+    bool BIsAppInstalled(AppId_t appID) override {
+        return m_pImpl->BIsAppInstalled(appID);
+    }
+
+    CSteamID GetAppOwner() override {
+        return m_pImpl->GetAppOwner();
+    }
+
+    const char *GetLaunchQueryParam(const char *pchKey) override {
+        return m_pImpl->GetLaunchQueryParam(pchKey);
+    }
+
+    #ifdef _PS3
+    SteamAPICall_t RegisterActivationCode(const char *pchActivationCode) override {
+        return m_pImpl->RegisterActivationCode(pchActivationCode);
+    }
+    #endif
+
+};

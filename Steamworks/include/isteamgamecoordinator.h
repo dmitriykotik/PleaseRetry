@@ -16,6 +16,8 @@
 #pragma once
 
 #include "steamtypes.h"
+#include "steamclientpublic.h"
+#include "steamapiinternal.h"
 
 enum EGCResults {
 	k_EGCResultOK = 0,
@@ -24,5 +26,24 @@ enum EGCResults {
 	k_EGCResultNotLoggedOn = 3,
 	k_EGCResultInvalidMessage = 4,
 };
+
+#if defined(PR_CALLBACK_PACK_SMALL)
+	#pragma pack(push, 4)
+#elif defined(PR_CALLBACK_PACK_LARGE)
+	#pragma pack(push, 8)
+#else
+	#error steamclientpublic.h should define PR_CALLBACK_PACK_xxx
+#endif 
+struct GCMessageAvailable_t
+{
+	enum { k_iCallback = k_iSteamGameCoordinatorCallbacks + 1 };
+	uint32 m_nMessageSize;
+};
+
+struct GCMessageFailed_t
+{
+	enum { k_iCallback = k_iSteamGameCoordinatorCallbacks + 2 };
+};
+#pragma pack(pop)
 
 class ISteamGameCoordinator;

@@ -18,7 +18,13 @@ set(EMUDLL_NAME "PREmuDll" CACHE INTERNAL "")
 set(libraryName32 "steam_api")
 set(libraryName64 "steam_api64")
 
-add_library(${EMUDLL_NAME} SHARED main.cpp)
+file(GLOB_RECURSE EMUDLL_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/core/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/implementations/*.cpp"
+)
+
+add_library(${EMUDLL_NAME} SHARED ${EMUDLL_SOURCES})
 
 target_compile_definitions(${EMUDLL_NAME} PRIVATE PR_API_EXPORTS)
 

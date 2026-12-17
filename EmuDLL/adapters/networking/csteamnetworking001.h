@@ -1,0 +1,76 @@
+//========= Copyright (C) 2026, dmitriykotik. Released under the MIT License. ==//
+// This file is part of PleaseRetryEmu, an open-source project. This software 
+// is provided "AS IS", without warranty of any kind, express or implied, 
+// including but not limited to the warranties of merchantability, fitness 
+// for a particular purpose and noninfringement.
+//
+// LEGAL NOTICE: This software is an independent compatibility layer and is NOT 
+// affiliated with, endorsed, or authorized by Valve Corporation. "Steam" and 
+// "Steamworks" are registered trademarks of Valve Corporation. 
+//
+// Developed strictly for EDUCATIONAL, RESEARCH, and software preservation 
+// purposes. The author holds NO LIABILITY for any misuse, legal consequences, 
+// or third-party restrictions. All actions are performed at your own risk.
+//=============================================================================//
+
+#pragma once
+
+#include "isteamnetworking001.h"
+#include "../../implementations/csteamnetworking.h"
+
+class CSteamNetworking001 : public ISteamNetworking001 {
+private:
+    CSteamNetworking *m_pImpl;
+
+public:
+    explicit CSteamNetworking001(CSteamNetworking *pImpl) : m_pImpl(pImpl) {}
+
+    SNetListenSocket_t CreateListenSocket(int nVirtualP2PPort, uint32 nIP, uint16 nPort) override {
+        return m_pImpl->CreateListenSocket(nVirtualP2PPort, nIP, nPort);
+    }
+
+    SNetSocket_t CreateP2PConnectionSocket(CSteamID steamIDTarget, int nVirtualPort, int nTimeoutSec) override {
+        return m_pImpl->CreateP2PConnectionSocket(steamIDTarget, nVirtualPort, nTimeoutSec);
+    }
+
+    SNetSocket_t CreateConnectionSocket(uint32 nIP, uint16 nPort, int nTimeoutSec) override {
+        return m_pImpl->CreateConnectionSocket(nIP, nPort, nTimeoutSec);
+    }
+
+    bool DestroySocket(SNetSocket_t hSocket, bool bNotifyRemoteEnd) override {
+        return m_pImpl->DestroySocket(hSocket, bNotifyRemoteEnd);
+    }
+
+    bool DestroyListenSocket(SNetListenSocket_t hSocket, bool bNotifyRemoteEnd) override {
+        return m_pImpl->DestroyListenSocket(hSocket, bNotifyRemoteEnd);
+    }
+
+    bool SendDataOnSocket(SNetSocket_t hSocket, void *pubData, uint32 cubData, bool bReliable) override {
+        return m_pImpl->SendDataOnSocket(hSocket, pubData, cubData, bReliable);
+    }
+
+    bool IsDataAvailableOnSocket(SNetSocket_t hSocket, uint32 *pcubMsgSize) override {
+        return m_pImpl->IsDataAvailableOnSocket(hSocket, pcubMsgSize);
+    }
+
+    bool RetrieveDataFromSocket(SNetSocket_t hSocket, void *pubDest, uint32 cubDest, uint32 *pcubMsgSize) override {
+        return m_pImpl->RetrieveDataFromSocket(hSocket, pubDest, cubDest, pcubMsgSize);
+    }
+
+    bool IsDataAvailable(SNetListenSocket_t hListenSocket, uint32 *pcubMsgSize, SNetSocket_t *phSocket) override {
+        return m_pImpl->IsDataAvailable(hListenSocket, pcubMsgSize, phSocket);
+    }
+
+    bool RetrieveData(SNetListenSocket_t hListenSocket, void *pubDest, uint32 cubDest, uint32 *pcubMsgSize, SNetSocket_t *phSocket) override {
+        return m_pImpl->RetrieveData(hListenSocket, pubDest, cubDest, pcubMsgSize, phSocket);
+    }
+
+    bool GetSocketInfo(SNetSocket_t hSocket, CSteamID *pSteamIDRemote, int *peSocketStatus, uint32 *punIPRemote, uint16 *punPortRemote) override {
+        return m_pImpl->GetSocketInfo(hSocket, pSteamIDRemote, peSocketStatus, punIPRemote, punPortRemote);
+    }
+
+    bool GetListenSocketInfo(SNetListenSocket_t hListenSocket, uint32 *pnIP, uint16 *pnPort) override {
+        return m_pImpl->GetListenSocketInfo(hListenSocket, pnIP, pnPort);
+    }
+
+};
